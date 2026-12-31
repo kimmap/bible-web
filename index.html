@@ -638,6 +638,7 @@
 
             /* ── 구절 본문 뷰 ───────────────────────────────────────── */
             .passage-view {
+                overflow-anchor: none;
                 display: none;
                 border: 1px solid var(--border);
                 border-radius: 8px;
@@ -1695,7 +1696,9 @@
                         const headerH = document.querySelector('.search-header').offsetHeight;
                         const rect = originEl.getBoundingClientRect();
                         const targetY = window.scrollY + rect.top - headerH - 20;
-                        window.scrollTo({ top: targetY, behavior: 'smooth' });
+                        window.scrollTo({ top: targetY, behavior: 'auto' });
+                        observer.observe(topSentinel);
+                        observer.observe(bottomSentinel);
                     });
                 }
 
@@ -1709,7 +1712,9 @@
                             for (let i = newTop; i < curTopIdx; i++) {
                                 frag.appendChild(makeModalVerse(bibleData[i], i === originIdx));
                             }
+                            const prevHeight = versesContainer.offsetHeight;
                             versesContainer.insertBefore(frag, versesContainer.firstChild);
+                            window.scrollBy({ top: versesContainer.offsetHeight - prevHeight, behavior: 'auto' });
                             curTopIdx = newTop;
                         }
                         if (entry.target === bottomSentinel && curBottomIdx < bibleData.length - 1) {
@@ -1723,9 +1728,6 @@
                         }
                     });
                 }, { root: null, threshold: 0 });
-
-                observer.observe(topSentinel);
-                observer.observe(bottomSentinel);
 
                 activePassageView = { observer };
 
