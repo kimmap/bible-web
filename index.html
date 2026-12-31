@@ -1290,7 +1290,7 @@
                     rangeStr = `${first.book} ${first.chapter}:${first.verse} - ${last.book} ${last.chapter}:${last.verse}`;
                 }
                 const lines = items
-                    .map((v) => `${v.book}${v.chapter}:${v.verse} ${v.content}`)
+                    .map((v) => `${v.verse}. ${v.content}`)
                     .join("\n");
                 return `> [!Bible] ${rangeStr}\n${lines}`;
             }
